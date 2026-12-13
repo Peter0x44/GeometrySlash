@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Slash</title>
+<style>
+body { margin: 0; overflow: hidden; background: #505050; color: #ccc; font: 16px sans-serif; }
+canvas { display: block; width: 100vw !important; height: 100vh !important; height: 100dvh !important; outline: none; touch-action: none; }
+#status { position: fixed; top: 50%; width: 100%; text-align: center; pointer-events: none; }
+#status:empty { display: none; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="status">Loading...</div>
+<script>
+var statusElement = document.getElementById('status');
+var canvasElement = document.getElementById('canvas');
+canvasElement.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+var Module = {
+	canvas: canvasElement,
+	setStatus: function (text) { statusElement.textContent = text; },
+	onAbort: function () { statusElement.textContent = 'Something went wrong, see the browser console.'; }
+};
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

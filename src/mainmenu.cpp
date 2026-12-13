@@ -4,10 +4,10 @@
 void MainMenu::logic(void) 
 {	
 	//Determine size and position of Title Text
-	TitleFontSize = GetScreenHeight()/10;
+	TitleFontSize = screenHeight/10;
 	TitleDims = MeasureTextEx(Unifont, "Geometry Slash " VERSION_NUMBER, TitleFontSize, 0);
-	TitlePos.x = GetScreenWidth()/2 - TitleDims.x/2;
-	TitlePos.y = GetScreenHeight()/5 - TitleDims.y/2;
+	TitlePos.x = screenWidth/2 - TitleDims.x/2;
+	TitlePos.y = screenHeight/5 - TitleDims.y/2;
 
 	StartButton->logic();
 
@@ -26,14 +26,14 @@ void MainMenu::logic(void)
 
 	if (!q.empty())
 	{
-		if (q.front().dest.x > GetScreenWidth())
+		if (q.front().dest.x > GetScreenToWorld2D(Vector2{(float)GetScreenWidth(), 0}, camera).x)
 		{
 			q.pop_front();
 			// Delete from queue if the front shape goes offscreen
 		}
 	}
 
-	int y = GetScreenHeight()/3;
+	int y = screenHeight/3;
 
 	for (scroller& scroller: q)
 	{
@@ -63,15 +63,15 @@ MainMenu::MainMenu(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = (GetScreenWidth()/6)*4;
-			tmp.height = (GetScreenHeight()/4);
-			tmp.x = GetScreenWidth()/2 - tmp.width/2;
-			tmp.y = (GetScreenHeight()/3)*2 - tmp.height/2;
+			tmp.width = (screenWidth/6)*4;
+			tmp.height = (screenHeight/4);
+			tmp.x = screenWidth/2 - tmp.width/2;
+			tmp.y = (screenHeight/3)*2 - tmp.height/2;
 			return tmp;
 		},
 		[](void)
 		{
-			return GetScreenHeight()/10.0f;
+			return screenHeight/10.0f;
 		},
 		"Start"
 	);

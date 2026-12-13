@@ -12,7 +12,7 @@ struct scroller
 	Rectangle source;
 	scroller(void)
 	{
-		dest.x = -spriteSize;
+		dest.x = GetScreenToWorld2D(Vector2{0, 0}, camera).x - spriteSize; // Just past the left edge of the window
 		source.x = GetRandomValue(0, 4) * spriteSizeAtlas;
 		source.y = GetRandomValue(0, 4) * spriteSizeAtlas;
 		source.height = source.width = spriteSizeAtlas;

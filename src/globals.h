@@ -6,6 +6,7 @@
 
 #define VERSION_NUMBER "v0.1b"
 
+// Everything is laid out in this resolution, then scaled up to the window by the camera
 constexpr int screenWidth = 640;
 constexpr int screenHeight = 480;
 
@@ -27,6 +28,8 @@ constexpr double gameLength = 60.0;
 
 extern uint32_t score;
 extern char username[17];
+
+extern Camera2D camera;
 
 extern Texture2D tiles;
 extern Image icon;

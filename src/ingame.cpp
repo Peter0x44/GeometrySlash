@@ -9,8 +9,8 @@ void InGame::logic(void)
 	// Logic for determining hovered tile
 	if (IsWindowResized())
 	{
-		gridOffsetX = GetScreenWidth()/2 - gridWidth/2;
-		gridOffsetY = GetScreenHeight()/2 - gridHeight/2;
+		gridOffsetX = screenWidth/2 - gridWidth/2;
+		gridOffsetY = screenHeight/2 - gridHeight/2;
 		// Calculate the position of the corner of the grid
 	}
 	cursorX = GetMouseX();
@@ -194,7 +194,7 @@ void InGame::DrawBoard(void)
 void InGame::DrawScore(void)
 {
 	ScoreDims = MeasureTextEx(Unifont, TextFormat("Score: %u", score), ScoreFontSize, 0);
-	ScorePos.x = GetScreenWidth()/2 - ScoreDims.x/2;
+	ScorePos.x = screenWidth/2 - ScoreDims.x/2;
 	ScorePos.y = gridOffsetY - ScoreDims.y;
 	DrawTextEx(Unifont, TextFormat("Score: %u", score), ScorePos, ScoreFontSize, 0, RED);
 }
@@ -214,7 +214,7 @@ void InGame::DrawScoreToAdd(void)
 void InGame::DrawTimer(void)
 {
 	TimerDims = MeasureTextEx(Unifont, TextFormat("Time: %d", TimeLeft), ScoreFontSize, 0);
-	TimerPos.x = GetScreenWidth()/2 - TimerDims.x/2;
+	TimerPos.x = screenWidth/2 - TimerDims.x/2;
 	TimerPos.y = (gridOffsetY*2) + gridHeight - TimerDims.y;
 	DrawTextEx(Unifont, TextFormat("Time: %d", TimeLeft), TimerPos, ScoreFontSize, 0, BLUE);
 
@@ -231,6 +231,6 @@ InGame::InGame(void)
 			board.cells[i][j].shape = static_cast<Shapes>(GenerateRandomShapeOrColor());
 		}
 	}
-	gridOffsetX = GetScreenWidth()/2 - gridWidth/2;
-	gridOffsetY = GetScreenHeight()/2 - gridHeight/2;
+	gridOffsetX = screenWidth/2 - gridWidth/2;
+	gridOffsetY = screenHeight/2 - gridHeight/2;
 }

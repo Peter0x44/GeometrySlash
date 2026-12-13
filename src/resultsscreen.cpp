@@ -9,23 +9,23 @@
 void ResultsScreen::logic(void)
 {
 	//Determine size and position of GameOver Text
-	GameOverFontSize = GetScreenHeight()/8;
+	GameOverFontSize = screenHeight/8;
 	GameOverDims = MeasureTextEx(Unifont, "Game Over", GameOverFontSize, 0);
-	GameOverPos.x = GetScreenWidth()/2 - GameOverDims.x/2;
-	GameOverPos.y = GetScreenHeight()/10 - GameOverDims.y/2;
+	GameOverPos.x = screenWidth/2 - GameOverDims.x/2;
+	GameOverPos.y = screenHeight/10 - GameOverDims.y/2;
 
 	//Determine size and position of Score Text
-	ScoreFontSize = GetScreenHeight()/6;
+	ScoreFontSize = screenHeight/6;
 	ScoreDims = MeasureTextEx(Unifont, TextFormat("%u", score), ScoreFontSize, 0);
-	ScorePos.x = GetScreenWidth()/2 - ScoreDims.x/2;
-	ScorePos.y = GetScreenHeight()/3 - ScoreDims.y/2;
+	ScorePos.x = screenWidth/2 - ScoreDims.x/2;
+	ScorePos.y = screenHeight/3 - ScoreDims.y/2;
 
-	UsernameFontSize = GetScreenHeight()/14;
+	UsernameFontSize = screenHeight/14;
 
 	MaxTextBoxDims = MeasureTextEx(Unifont, "MMMMMMMMMMMMMMMM", UsernameFontSize, 0);
 
-	textBox.x = GetScreenWidth()/2 - MaxTextBoxDims.x/2 - 5;
-	textBox.y = GetScreenHeight()/2 - MaxTextBoxDims.y/2 - 8;
+	textBox.x = screenWidth/2 - MaxTextBoxDims.x/2 - 5;
+	textBox.y = screenHeight/2 - MaxTextBoxDims.y/2 - 8;
 	textBox.width = MaxTextBoxDims.x + 10;
 	textBox.height = MaxTextBoxDims.y + 16;
 
@@ -113,7 +113,7 @@ ResultsScreen::ResultsScreen(void)
 	{
 		[] (void)
 		{
-			return GetScreenHeight()/22.0f;
+			return screenHeight/22.0f;
 		}
 	};
 
@@ -122,10 +122,10 @@ ResultsScreen::ResultsScreen(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/3.0f)-(tmp.width/2.0f);
-			tmp.y = (GetScreenHeight()/6.0f)*4-(tmp.height/2.0f);
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/3.0f)-(tmp.width/2.0f);
+			tmp.y = (screenHeight/6.0f)*4-(tmp.height/2.0f);
 			return tmp;
 		},
 		fontSizeCallback,
@@ -135,10 +135,10 @@ ResultsScreen::ResultsScreen(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/3.0f)-(tmp.width/2.0f);
-			tmp.y = ((GetScreenHeight()/6.0f)*5.0f)-(tmp.height/2.0f);
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/3.0f)-(tmp.width/2.0f);
+			tmp.y = ((screenHeight/6.0f)*5.0f)-(tmp.height/2.0f);
 			return tmp;
 		},
 		fontSizeCallback,
@@ -148,10 +148,10 @@ ResultsScreen::ResultsScreen(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/3.0f)*2.0f-(tmp.width/2.0f);
-			tmp.y = ((GetScreenHeight()/6.0f)*5.0f)-(tmp.height/2.0f);
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/3.0f)*2.0f-(tmp.width/2.0f);
+			tmp.y = ((screenHeight/6.0f)*5.0f)-(tmp.height/2.0f);
 			return tmp;
 		},
 		fontSizeCallback,
@@ -161,10 +161,10 @@ ResultsScreen::ResultsScreen(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/3.0f)*2.0f-(tmp.width/2.0f);
-			tmp.y = (GetScreenHeight()/6.0f)*4-(tmp.height/2.0f);
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/3.0f)*2.0f-(tmp.width/2.0f);
+			tmp.y = (screenHeight/6.0f)*4-(tmp.height/2.0f);
 			return tmp;
 		},
 		fontSizeCallback,

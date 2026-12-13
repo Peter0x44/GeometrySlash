@@ -4,7 +4,13 @@ project(GeometrySlash C CXX)
 # Setting parameters for raylib
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE) # don't build the supplied examples
 set(BUILD_GAMES    OFF CACHE BOOL "" FORCE) # or games
-set(OPENGL_VERSION "1.1" CACHE STRING "" FORCE)
+
+if (EMSCRIPTEN)
+	set(PLATFORM "Web" CACHE STRING "" FORCE)
+	set(CMAKE_EXECUTABLE_SUFFIX ".html")
+else()
+	set(OPENGL_VERSION "1.1" CACHE STRING "" FORCE)
+endif()
 
 
 add_executable(GeometrySlash
@@ -30,6 +36,14 @@ add_executable(GeometrySlash
 add_subdirectory(libs/raylib)
 
 target_link_libraries(GeometrySlash PRIVATE raylib)
+
+if (EMSCRIPTEN)
+	target_link_options(GeometrySlash PRIVATE
+		-sEXPORTED_RUNTIME_METHODS=HEAPF32 # needed by miniaudio
+		--preload-file "${CMAKE_CURRENT_LIST_DIR}/assets@assets"
+		--shell-file "${CMAKE_CURRENT_LIST_DIR}/shell.html"
+	)
+endif()
 
 if(CMAKE_SYSTEM_NAME MATCHES "NintendoWii|NintendoGameCube")
 	find_package(SDL2 REQUIRED)

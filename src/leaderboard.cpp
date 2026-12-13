@@ -47,35 +47,35 @@ void Leaderboard::logic(void)
 
 	Backboard =
 	{
-		GetScreenWidth()/8.0f,
-		GetScreenHeight()/40.0f,
-		GetScreenWidth()/8.0f*6.0f,
-		GetScreenHeight()/6.0f*4.0f
+		screenWidth/8.0f,
+		screenHeight/40.0f,
+		screenWidth/8.0f*6.0f,
+		screenHeight/6.0f*4.0f
 	};
 
 	PlayerBackboard =
 	{
-		GetScreenWidth()/8.0f,
-		(GetScreenHeight()/1.5f)+(GetScreenHeight()/15.0f),
-		GetScreenWidth()/8.0f*6.0f,
-		GetScreenHeight()/12.0f
+		screenWidth/8.0f,
+		(screenHeight/1.5f)+(screenHeight/15.0f),
+		screenWidth/8.0f*6.0f,
+		screenHeight/12.0f
 	};
 
 	//use the 4 elements of a Rectangle as start/end points and width of the line
 	Vline1 =
 	{
-		GetScreenWidth()/4.0f + GetScreenWidth()/40.0f, //startX
-		GetScreenHeight()/40.0f, //startY
+		screenWidth/4.0f + screenWidth/40.0f, //startX
+		screenHeight/40.0f, //startY
 		0, //endX = startX since the line is vertical, so we don't need this at all
-		GetScreenHeight()/1.25f //width, add to startY to get endY
+		screenHeight/1.25f //width, add to startY to get endY
 	};
 
 	Vline2 =
 	{
-		GetScreenWidth()/2.0f + GetScreenWidth()/10.0f + GetScreenWidth()/20.0f, //startX
-		GetScreenHeight()/40.0f,
+		screenWidth/2.0f + screenWidth/10.0f + screenWidth/20.0f, //startX
+		screenHeight/40.0f,
 		0,
-		GetScreenHeight()/1.25f
+		screenHeight/1.25f
 	};
 }
 
@@ -90,7 +90,7 @@ void Leaderboard::render(void)
 	DrawRectangleRounded(PlayerBackboard, 0.5f, 90.0f*16.0f, LIGHTGRAY);
 	DrawLineEx(Vector2{Vline1.x, Vline1.y}, Vector2{Vline1.x, Vline1.y+Vline1.height}, 4.0f, DARKGRAY);
 	DrawLineEx(Vector2{Vline2.x, Vline2.y}, Vector2{Vline2.x, Vline2.y+Vline2.height}, 4.0f, DARKGRAY);
-	DrawTextEx(Unifont, TextFormat("%u of %u",currentPage+1, pageCount+1), Vector2{Backboard.x, Backboard.y+Backboard.height}, GetScreenHeight()/30, 0, LIGHTGRAY);
+	DrawTextEx(Unifont, TextFormat("%u of %u",currentPage+1, pageCount+1), Vector2{Backboard.x, Backboard.y+Backboard.height}, screenHeight/30, 0, LIGHTGRAY);
 	DrawRectangleRoundedLines(PlayerBackboard, 0.5f, 90.0f*16.0f,/* 5.0f,*/ MAROON); // Review later, parameter "lineThick" was removed
 	const unsigned int positionWithinRequest = currentPage % 5 * scoresPerPage;
 	int scorePos = 0;
@@ -100,10 +100,10 @@ void Leaderboard::render(void)
 			Unifont,	
 			TextFormat("%u", (pageRequestWasMadeOn)*scoresPerPage+i+1),
 			{
-				Vline1.x-(MeasureTextEx(Unifont, TextFormat("%u", (pageRequestWasMadeOn)*scoresPerPage+i+1), GetScreenHeight()/20, 0).x) - GetScreenWidth()/100,
-				Vline1.y+((MeasureTextEx(Unifont, TextFormat("%u", (pageRequestWasMadeOn)*scoresPerPage+i+1), GetScreenHeight()/20, 0).y + GetScreenHeight()/55)*scorePos)
+				Vline1.x-(MeasureTextEx(Unifont, TextFormat("%u", (pageRequestWasMadeOn)*scoresPerPage+i+1), screenHeight/20, 0).x) - screenWidth/100,
+				Vline1.y+((MeasureTextEx(Unifont, TextFormat("%u", (pageRequestWasMadeOn)*scoresPerPage+i+1), screenHeight/20, 0).y + screenHeight/55)*scorePos)
 			},
-			GetScreenHeight()/20,
+			screenHeight/20,
 			0,
 			BLACK
 		);
@@ -111,10 +111,10 @@ void Leaderboard::render(void)
 			Unifont,
 			usernames[i].c_str(),
 			{
-				Vline2.x-(MeasureTextEx(Unifont, usernames[i].c_str(), GetScreenHeight()/20, 0).x) - GetScreenWidth()/100,
-				Vline2.y+((MeasureTextEx(Unifont, usernames[i].c_str(), GetScreenHeight()/20, 0).y+ GetScreenHeight()/55)*scorePos)
+				Vline2.x-(MeasureTextEx(Unifont, usernames[i].c_str(), screenHeight/20, 0).x) - screenWidth/100,
+				Vline2.y+((MeasureTextEx(Unifont, usernames[i].c_str(), screenHeight/20, 0).y+ screenHeight/55)*scorePos)
 			},
-			GetScreenHeight()/20,
+			screenHeight/20,
 			0,
 			BLACK
 		);
@@ -122,10 +122,10 @@ void Leaderboard::render(void)
 			Unifont,
 			scores[i].c_str(),
 			{
-				Backboard.x+Backboard.width-(MeasureTextEx(Unifont, scores[i].c_str(), GetScreenHeight()/20, 0).x) - GetScreenWidth()/100,
-				Backboard.y+((MeasureTextEx(Unifont, scores[i].c_str(), GetScreenHeight()/20, 0).y+ GetScreenHeight()/55)*scorePos)
+				Backboard.x+Backboard.width-(MeasureTextEx(Unifont, scores[i].c_str(), screenHeight/20, 0).x) - screenWidth/100,
+				Backboard.y+((MeasureTextEx(Unifont, scores[i].c_str(), screenHeight/20, 0).y+ screenHeight/55)*scorePos)
 			},
-			GetScreenHeight()/20,
+			screenHeight/20,
 			0,
 			BLACK
 		);
@@ -136,10 +136,10 @@ void Leaderboard::render(void)
 		Unifont,
 	 	"You",
 		{
-			Vline1.x - MeasureTextEx(Unifont, "You", GetScreenHeight()/20, 0).x - GetScreenWidth()/100,
-			PlayerBackboard.y + PlayerBackboard.height/2 - MeasureTextEx(Unifont, "You", GetScreenHeight()/20, 0).y/2
+			Vline1.x - MeasureTextEx(Unifont, "You", screenHeight/20, 0).x - screenWidth/100,
+			PlayerBackboard.y + PlayerBackboard.height/2 - MeasureTextEx(Unifont, "You", screenHeight/20, 0).y/2
 		},
-		GetScreenHeight()/20,
+		screenHeight/20,
 		0,
 		BLACK
 	);
@@ -147,10 +147,10 @@ void Leaderboard::render(void)
 		Unifont,
 	 	username,
 		{
-			Vline2.x-(MeasureTextEx(Unifont, username, GetScreenHeight()/20, 0).x) - GetScreenWidth()/100,
-			PlayerBackboard.y + PlayerBackboard.height/2 - MeasureTextEx(Unifont, username, GetScreenHeight()/20, 0).y/2
+			Vline2.x-(MeasureTextEx(Unifont, username, screenHeight/20, 0).x) - screenWidth/100,
+			PlayerBackboard.y + PlayerBackboard.height/2 - MeasureTextEx(Unifont, username, screenHeight/20, 0).y/2
 		},
-		GetScreenHeight()/20,
+		screenHeight/20,
 		0,
 		BLACK
 	);
@@ -158,10 +158,10 @@ void Leaderboard::render(void)
 		Unifont,
 	 	TextFormat("%u", score),
 		{
-			PlayerBackboard.x + PlayerBackboard.width - (MeasureTextEx(Unifont, TextFormat("%u", score), GetScreenHeight()/20, 0).x) - GetScreenWidth()/100,
-			PlayerBackboard.y + PlayerBackboard.height/2 - MeasureTextEx(Unifont, TextFormat("%u", score), GetScreenHeight()/20, 0).y/2
+			PlayerBackboard.x + PlayerBackboard.width - (MeasureTextEx(Unifont, TextFormat("%u", score), screenHeight/20, 0).x) - screenWidth/100,
+			PlayerBackboard.y + PlayerBackboard.height/2 - MeasureTextEx(Unifont, TextFormat("%u", score), screenHeight/20, 0).y/2
 		},
-		GetScreenHeight()/20,
+		screenHeight/20,
 		0,
 		BLACK
 	);
@@ -176,7 +176,7 @@ Leaderboard::Leaderboard(void)
 	{
 		[] (void)
 		{
-			return GetScreenHeight()/20.0f;
+			return screenHeight/20.0f;
 		}
 	};
 
@@ -184,10 +184,10 @@ Leaderboard::Leaderboard(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/6.0f)-(tmp.width/2.0f);
-			tmp.y = (GetScreenHeight()/6.0f)*5;
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/6.0f)-(tmp.width/2.0f);
+			tmp.y = (screenHeight/6.0f)*5;
 			return tmp;
 		},
 		fontSizeCallback,
@@ -197,10 +197,10 @@ Leaderboard::Leaderboard(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/6.0f)*3-(tmp.width/2.0f);
-			tmp.y = (GetScreenHeight()/6.0f)*5;
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/6.0f)*3-(tmp.width/2.0f);
+			tmp.y = (screenHeight/6.0f)*5;
 			return tmp;
 		},
 		fontSizeCallback,
@@ -210,10 +210,10 @@ Leaderboard::Leaderboard(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/3.75f;
-			tmp.height = GetScreenHeight()/7.5f;
-			tmp.x = (GetScreenWidth()/6.0f)*5-(tmp.width/2.0f);
-			tmp.y = (GetScreenHeight()/6.0f)*5;
+			tmp.width = screenWidth/3.75f;
+			tmp.height = screenHeight/7.5f;
+			tmp.x = (screenWidth/6.0f)*5-(tmp.width/2.0f);
+			tmp.y = (screenHeight/6.0f)*5;
 			return tmp;
 		},
 		fontSizeCallback,
@@ -223,10 +223,10 @@ Leaderboard::Leaderboard(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/10.0f;
-			tmp.height = GetScreenHeight()/10.0f;
-			tmp.x = (GetScreenWidth()/10.0f)-(tmp.width)+GetScreenWidth()/80.0f;
-			tmp.y = GetScreenHeight()/3;
+			tmp.width = screenWidth/10.0f;
+			tmp.height = screenHeight/10.0f;
+			tmp.x = (screenWidth/10.0f)-(tmp.width)+screenWidth/80.0f;
+			tmp.y = screenHeight/3;
 			return tmp;
 		},
 		fontSizeCallback,
@@ -236,10 +236,10 @@ Leaderboard::Leaderboard(void)
 		[](void)
 		{
 			Rectangle tmp;
-			tmp.width = GetScreenWidth()/10.0f;
-			tmp.height = GetScreenHeight()/10.0f;
-			tmp.x = (GetScreenWidth())-(tmp.width)-GetScreenWidth()/80.0f;
-			tmp.y = GetScreenHeight()/3;
+			tmp.width = screenWidth/10.0f;
+			tmp.height = screenHeight/10.0f;
+			tmp.x = (screenWidth)-(tmp.width)-screenWidth/80.0f;
+			tmp.y = screenHeight/3;
 			return tmp;
 		},
 		fontSizeCallback,
